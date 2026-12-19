@@ -51,7 +51,7 @@ Before any run with the battery: the [session checklist](safety/EXPERIMENT_CHECK
 | open loop: speed = command (slope ≈ 1), a 53 rpm/s ramp | the drive's speed loop and its acceleration register | LPR not 13; battery below 10 V; another drive firmware |
 | the model within a few rpm of the rig | the identified model is the lab rig's | your drive's acceleration register differs: identify your rig (**IDENTIFY FROM SELECTED RUN**) |
 | P on position ends within a few counts | the drive integrates speed to angle | mechanical load or backlash on your shaft |
-| free speed ≈ 180 × V / 12 rpm | the datasheet | a weak battery; a different gear ratio |
+| free speed $\approx 180 \times V / 12$ rpm | the datasheet | a weak battery; a different gear ratio |
 
 A different motor from the same family (another gear ratio or speed) works: enter its
 datasheet values in the physics panel, set its lines per rotation in the firmware

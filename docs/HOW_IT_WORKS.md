@@ -23,7 +23,7 @@ Arduino does is therefore an **outer** loop around a speed-controlled motor, and
 as fast as 9600-baud Modbus allows: one sample every 100 ms, the command arriving about 70 ms
 after the measurement it was computed from. That is why:
 
-- P alone on **speed** leaves an error of r / (1 + Kp): the outer plant is a gain of about 1;
+- P alone on **speed** leaves an error of $r / (1 + K_p)$: the outer plant is a gain of about 1;
 - P alone on **position** reaches the target: the drive's speed integrates to angle;
 - a PI designed without the delay overshoots and limit-cycles on the rig.
 
@@ -89,7 +89,7 @@ lost Modbus reply, never the drive's "hold" mode, and the STOP button on D4. Pro
 
 | Number | Source | Status |
 |---|---|---|
-| R, Kt, Ke, b, τm of the bare motor | the RMCS-5032 datasheet ([first principles](FIRST_PRINCIPLES.md)) | ESTIMATED from the datasheet |
+| $R$, $K_t$, $K_e$, $b$, $\tau_m$ of the bare motor | the RMCS-5032 datasheet ([first principles](FIRST_PRINCIPLES.md)) | ESTIMATED from the datasheet |
 | gain 1.000, ramp 53.4 rpm/s | fitted to the rig's open-loop steps (2026-10-11), confirmed 2026-10-24 (1.002, 53.9) | MEASURED |
 | latency 70 ms (speed), 110 ms (position) | firmware loop timing on the rig; position fitted to its own oscillation | MEASURED |
 | 4.6 rpm speed-register step, 0.115 rpm encoder step at 0.1 s | drive register; 5200 counts per output revolution | MEASURED / derived |

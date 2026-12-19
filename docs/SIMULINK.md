@@ -31,15 +31,15 @@ current, no torque and no load: the identification had none to fit.
 
 **2. What happens under a load, with more inertia, or on a flat battery?
 `servo_drive_physics`.** The same Arduino around a physical plant: the motor from its datasheet
-(R, Ke = Kt, b, J, derived in `servolab.motor.physics`), the drive as ramp → PI speed loop →
-current clipped at 3 A and at the battery's headroom (V_supply − Ke ω)/R, and a load torque at
+($R$, $K_e = K_t$, $b$, $J$, derived in `servolab.motor.physics`), the drive as ramp → PI speed loop →
+current clipped at 3 A and at the battery's headroom $(V_{supply} - K_e \omega)/R$, and a load torque at
 the output shaft. The drive-loop structure and its bandwidth (40 rad/s) are **ESTIMATED**: the
 manual does not give them. Checked: the free speed it predicts at 11.1 V, 166.5 rpm, against
 the rig's full-voltage runaways, median 166.8 rpm. Use it for what the identified model cannot
 show; where both apply, the identified model is the one measured.
 
 **3. How does a DC motor behave without a servo drive? `servo_armature`.** The textbook model,
-L di/dt = V − R i − Ke ω and J dω/dt = Kt i − b ω − T_load/(N η), with the controller writing a
+$L\,di/dt = V - R i - K_e \omega$ and $J\,d\omega/dt = K_t i - b \omega - T_{load}/(N \eta)$, with the controller writing a
 voltage (at most the battery's) and the encoder as feedback. This is what the drive does
 internally; the rig itself cannot be driven by voltage. Mission M10 in the app.
 
@@ -66,16 +66,16 @@ differs.
 - **Arduino (sampled every Ts)**: setpoint profile, error, *Arduino PID*, the open-loop path,
   and the Modbus latency as an exact delay of `nLat` 1 ms steps.
 - **Arduino PID** (`simulink_arduino_pid.m`): the firmware's control law, built from primitive
-  blocks. Per sample: D = 0 on the first sample, else (Tf D₋₁ + Kd (e − e₋₁)) / (Tf + Ts);
-  I = I₋₁ + Ki Ts e; u = clip(Kp e + I + D, ±uMax). When u is clipped, the push is in the
-  error's direction and Ki ≠ 0, the integrator advances only up to the limit and is never moved
+  blocks. Per sample: $D = 0$ on the first sample, else $(T_f D_{-1} + K_d (e - e_{-1})) / (T_f + T_s)$;
+  $I = I_{-1} + K_i T_s e$; $u = \operatorname{clip}(K_p e + I + D, \pm u_{Max})$. When u is clipped, the push is in the
+  error's direction and $K_i \ne 0$, the integrator advances only up to the limit and is never moved
   back against the error. Simulink's Discrete PID Controller block is not used: its "clamping"
   stops the integrator instead, which on the windup experiment (M6) differs by 1.8 %.
 - **Sensors (encoder, speed register)**: the drive's speed register (steps of 4.615 output
   rpm) or encoder counts (5200 per output revolution), differenced over Ts for speed, all
   sampled every Ts.
 - **The plant**: *Drive + motor, identified from the rig* (dead zone, acceleration limit,
-  K/(τs+1), dead time, angle, backlash), or *RMCS-2303 drive (structure estimated)* followed by
+  $K/(\tau s+1)$, dead time, angle, backlash), or *RMCS-2303 drive (structure estimated)* followed by
   *Motor and load (datasheet)*:
 
 ![RMCS-2303 drive, estimated structure](img/servo_drive_physics_rmcs_2303_drive_structure_estimated.png)

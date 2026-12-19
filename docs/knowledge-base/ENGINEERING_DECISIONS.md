@@ -33,7 +33,7 @@ Status of each: DECIDED on 2026-10-09 (the owner delegated the choices).
 
 - **B** is the only option where the P, I and PI laws are code we write, can read, and can
   simulate faithfully. It produces the textbook results:
-  - Speed loop: P leaves a steady-state error `e_ss = r / (1 + Kp)`; I removes it; PI does both.
+  - Speed loop: P leaves a steady-state error $e_{ss} = r / (1 + K_p)$; I removes it; PI does both.
   - Position loop: the drive's speed loop makes the plant an integrator, so P already gives
     zero step error; I alone oscillates; PI trades overshoot for load rejection.
 - **A** uses "the functions available" in the drive. We can run it on hardware and record

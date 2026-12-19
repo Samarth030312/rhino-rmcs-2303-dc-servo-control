@@ -30,7 +30,7 @@ on 2026-10-11 data only, so every comparison below is a **prediction**.
 
 | Experiment ([catalogue](EXPERIMENTS.md)) | Rig | Model | Textbook |
 |---|---|---|---|
-| speed P, e_ss at 60 rpm, Kp 0.2 / 0.5 / 0.8 | 49.98 / 40.29 / 33.40 rpm | r/(1+Kp): 50 / 40 / 33.3 | same |
+| speed P, e_ss at 60 rpm, Kp 0.2 / 0.5 / 0.8 | 49.98 / 40.29 / 33.40 rpm | $r/(1+K_p)$: 50 / 40 / 33.3 | same |
 | speed I, overshoot at Ki 0.5 / 1 / 2 / 4 | 1.5 / 2.7 / 3.5 / 64 % | 0 / 0 / 0 / 55 % | 0.9 / 10 / 24 / 38 % (τ = 0.72 s) |
 | speed PI for ζ 0.7 (Kp 1.0, Ki 2.9), first overshoot | **32.0 ± 0.5 %** (3 runs), then a ±6 rpm limit cycle | 26 %, the same cycle | 4.6 % |
 | windup: recovery after saturation at 50 rpm | 0.5 s (clamping) | 0.5 s; plain integrator: > 6 s | |

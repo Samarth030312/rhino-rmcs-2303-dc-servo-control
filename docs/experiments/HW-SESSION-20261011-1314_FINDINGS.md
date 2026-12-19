@@ -23,8 +23,8 @@ for every command) is gone. The motor-lead swap fixed the polarity.
   This comes from the feedback resolution, not from the dynamics.
 
 ## 3. Speed P sweep (MOTOR-05), setpoint 60 rpm
-The drive tracks the command, so with P alone y = Kp·(r − y), which gives
-y_ss = Kp/(1+Kp)·r.
+The drive tracks the command, so with P alone $y = K_p \cdot (r - y)$, which gives
+$y_{ss} = K_p/(1+K_p) \cdot r$.
 
 | Kp | predicted y_ss | measured y_ss | e_ss measured |
 |---|---|---|---|

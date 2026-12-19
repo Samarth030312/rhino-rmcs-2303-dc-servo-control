@@ -73,15 +73,15 @@ numbers before MOTOR-02 identifies the real ones. The canonical values live in
 
 | Symbol | Value | Status | Derivation |
 |---|---|---|---|
-| R (armature resistance) | 1.6 Ω | ESTIMATED | 12 V / 7.5 A, assuming 7.5 A is the stall current |
-| K_e = K_t | 5.69 × 10⁻³ V·s/rad = N·m/A | ESTIMATED | (12 − 0.8·R) / 1885 rad/s |
-| b (viscous friction, base) | 2.41 × 10⁻⁶ N·m·s/rad | ESTIMATED | K_t · 0.8 A / 1885 rad/s — lumps Coulomb friction into viscous |
-| J (rotor + gearbox, base side) | 1.0 × 10⁻⁶ kg·m² | ESTIMATED | Typical of a 30 mm can motor; **largest uncertainty** |
-| L (armature inductance) | 0.5 mH | ESTIMATED | Typical; τ_e = L/R ≈ 0.3 ms ≪ τ_m |
-| τ_m = R·J / (K_t·K_e) | ≈ 49 ms | Derived from estimates | |
-| η (gearbox efficiency) | 1.0 | ASSUMED | See §1.2 |
+| $R$ (armature resistance) | 1.6 Ω | ESTIMATED | 12 V / 7.5 A, assuming 7.5 A is the stall current |
+| $K_e = K_t$ | 5.69 × 10⁻³ V·s/rad = N·m/A | ESTIMATED | $(12 - 0.8 \cdot R) / 1885$ rad/s |
+| $b$ (viscous friction, base) | 2.41 × 10⁻⁶ N·m·s/rad | ESTIMATED | $K_t \cdot 0.8\text{ A} / 1885\text{ rad/s}$ — lumps Coulomb friction into viscous |
+| $J$ (rotor + gearbox, base side) | 1.0 × 10⁻⁶ kg·m² | ESTIMATED | Typical of a 30 mm can motor; **largest uncertainty** |
+| $L$ (armature inductance) | 0.5 mH | ESTIMATED | Typical; $\tau_e = L/R \approx 0.3\text{ ms} \ll \tau_m$ |
+| $\tau_m = R \cdot J / (K_t \cdot K_e)$ | ≈ 49 ms | Derived from estimates | |
+| $\eta$ (gearbox efficiency) | 1.0 | ASSUMED | See §1.2 |
 
-Cross-check: with the drive's 3 A limit, max base torque ≈ K_t·3 A = 0.017 N·m →
+Cross-check: with the drive's 3 A limit, max base torque $\approx K_t \cdot 3\text{ A} = 0.017$ N·m →
 1.7 N·m at the output (17 kgf·cm), close to the 15 kgf·cm rating.
 
 ---
@@ -189,7 +189,7 @@ different motor (RMCS-5014, 334 lines, 90:1 → 120 240). For the RMCS-5032:
 
 Speed command and feedback are **base-motor rpm**: output rpm = base rpm / 100.
 The drive computes rpm from LPR, so with LPR left at 334 every rpm reading would be
-wrong by 334/13 ≈ 25.7×.
+wrong by $334/13 \approx 25.7\times$.
 
 The manual warns (p.18): set speed must be below what the motor can reach at the supply
 voltage, "otherwise the drive can give uncertain result".

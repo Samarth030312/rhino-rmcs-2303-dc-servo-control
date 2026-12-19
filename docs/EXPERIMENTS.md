@@ -8,7 +8,7 @@ Every experiment the app offers, by mission, generated from the code that define
 |---|---|---|
 | [M1 · Open loop](#m1--open-loop) | The drive closes its own speed loop; the Arduino only writes the command. | 3 |
 | [M2 · Static map](#m2--static-map) | Hold each command for 3 s and read the steady speed: dead zone, gain and saturation of the actuator. | 1 |
-| [M3 · Speed P](#m3--speed-p) | P alone leaves an error e = r / (1 + K Kp). | 1 |
+| [M3 · Speed P](#m3--speed-p) | P alone leaves an error $e = r / (1 + K K_p)$. | 1 |
 | [M4 · Speed I](#m4--speed-i) | I alone removes the error. | 2 |
 | [M5 · Speed PI](#m5--speed-pi) | PI designed for zeta 0.7 at wn 2 rad/s. | 3 |
 | [M6 · Windup](#m6--windup) | The command is limited to 50 rpm and 80 rpm is asked. | 1 |
@@ -66,11 +66,11 @@ Measured: [latest session report](../results/reports/dc_motor/2026-10-25/REPORT.
 
 ## M3 · Speed P
 
-P alone leaves an error e = r / (1 + K Kp). Raise Kp: the error shrinks, then the slow loop rings.
+P alone leaves an error $e = r / (1 + K K_p)$. Raise $K_p$: the error shrinks, then the slow loop rings.
 
 ### Speed P gain sweep (Kp 0.2 / 0.5 / 0.8)
 
-P alone leaves e_ss = r/(1+Kp); measure it for three gains.
+P alone leaves $e_{ss} = r/(1+K_p)$; measure it for three gains.
 
 | Run | Loop | Controller | Feedback | Limit | Profile | s | Predicted rise (s) | overshoot (%) | e_ss |
 |---:|---|---|---|---:|---|---:|---:|---:|---:|
@@ -80,11 +80,11 @@ P alone leaves e_ss = r/(1+Kp); measure it for three gains.
 
 ## M4 · Speed I
 
-I alone removes the error. More Ki, less damping: zeta = 1 / (2 sqrt(tau K Ki)).
+I alone removes the error. More $K_i$, less damping: $\zeta = 1 / (2\sqrt{\tau K K_i})$.
 
 ### Speed I only, Ki sweep 0.5 / 1 / 2 / 4
 
-Theory: zeta = 1 / (2 sqrt(tau K Ki)); with tau 0.72 s: 0.83 / 0.59 / 0.42 / 0.29. More Ki -> less damping.
+Theory: $\zeta = 1 / (2\sqrt{\tau K K_i})$; with $\tau$ 0.72 s: 0.83 / 0.59 / 0.42 / 0.29. More $K_i$ -> less damping.
 
 | Run | Loop | Controller | Feedback | Limit | Profile | s | Predicted rise (s) | overshoot (%) | e_ss |
 |---:|---|---|---|---:|---|---:|---:|---:|---:|
